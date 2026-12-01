@@ -51,5 +51,21 @@ public class RoomCollection {
             System.out.println(f.getName());
         }
     }
+
+    public String getCollectionId() {
+        return collectionId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public ArrayList<Furniture> getFurnitureList() {
+        return furnitureList;
+    }
     
 }
