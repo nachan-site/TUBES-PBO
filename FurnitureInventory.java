@@ -4,10 +4,17 @@ package com.mycompany.tubes;
  *
  * @author ADVAN
  */
-public class FurnitureInventory {
+public class FurnitureInventory extends Furniture {
     private ArrayList<Furniture> furniture;
 
     public FurnitureInventory() {
+        super("INV-00", "Default Inventory", null, 0, "-", 0, "-", "-");
+        this.furniture = new ArrayList<>();
+    }
+
+    public FurnitureInventory(String furnitureId, String name, Category category, int price,
+                              String material, int stock, String roomType, String vibe) {
+        super(furnitureId, name, category, price, material, stock, roomType, vibe);
         this.furniture = new ArrayList<>();
     }
 
