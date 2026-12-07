@@ -1,0 +1,35 @@
+import java.util.ArrayList;
+
+public class SearchService {
+    private ArrayList<Furniture> furnitureList;
+    private ArrayList<Furniture> sourceList;
+
+    public SearchService(ArrayList<Furniture> sourceList) {
+        this.sourceList = sourceList;
+        this.furnitureList = new ArrayList<>(sourceList);
+    }
+
+    public void filterByCategory(String category) {
+        ArrayList<Furniture> filtered = new ArrayList<>();
+        for (Furniture item : this.sourceList) {
+            if (item.getCategory() != null && item.getCategory().name().equalsIgnoreCase(category)) {
+                filtered.add(item);
+            }
+        }
+        this.furnitureList = filtered;
+    }
+
+    public void filterByPriceRange(int priceMin, int priceMax) {
+        ArrayList<Furniture> filtered = new ArrayList<>();
+        for (Furniture item : this.sourceList) {
+            if (item.getPrice() >= priceMin && item.getPrice() <= priceMax) {
+                filtered.add(item);
+            }
+        }
+        this.furnitureList = filtered;
+    }
+
+    public ArrayList<Furniture> getResult() {
+        return this.furnitureList;
+    }
+}
