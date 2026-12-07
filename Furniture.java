@@ -89,11 +89,16 @@ public class Furniture {
         }
     }
     
+    @Override
     public String getProductDetails() {
-        return String.format(
-            "ID: %s | Name: %s | Category: %s | Price: Rp%d | Material: %s | Stock: %d | Room: %s | Vibe: %s",
-            furnitureId, name, category, price, material, stock, roomType, vibe
-        );
+        return "ID: " + furnitureId + "\n" +
+               "Name: " + name + "\n" +
+               "Category: " + category + "\n" +
+               "Price: Rp" + price + "\n" +
+               "Material: " + material + "\n" +
+               "Stock: " + stock + "\n" +
+               "Room Type: " + roomType + "\n" +
+               "Vibe: " + vibe;
     }
 
     public String getSummary() {
