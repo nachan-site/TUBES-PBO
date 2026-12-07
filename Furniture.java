@@ -6,7 +6,7 @@ import java.util.Locale.Category;
  *
  * @author ADVAN
  */
-public class Furniture {
+public class Furniture implements ShowProduct {
     private String furnitureId;
     private String name;
     private Category category;
