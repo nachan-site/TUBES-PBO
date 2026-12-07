@@ -1,4 +1,9 @@
-import java.util.ArrayList;
+package com.mycompany.tubes;
+
+/**
+ *
+ * @author ADVAN
+ */
 
 public class SearchService {
     private ArrayList<Furniture> furnitureList;
