@@ -1,4 +1,9 @@
-import java.util.ArrayList;
+package com.mycompany.tubes;
+
+/**
+ *
+ * @author ADVAN
+ */
 
 public class CompareProduct {
     private ArrayList<Furniture> products;
