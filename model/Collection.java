@@ -1,0 +1,66 @@
+import java.util.ArrayList;
+
+/**
+ *
+ * @author Inayah
+ */
+public class Collection {
+    private int collectionId;
+    private String name;
+    private String description;
+    private ArrayList<Furniture> furnitureList= new ArrayList();
+
+    public Collection(int collectionId, String name, String description) {
+        this.collectionId = collectionId;
+        this.name = name;
+        this.description = description;
+    }
+    
+    //edit name
+    public void setName(String name) {
+        this.name = name;
+    }
+    
+    //edit description
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    
+    public void addFurniture(Furniture furniture){
+        furnitureList.add(furniture);
+    }
+    
+    public void removeFurniture(Furniture furniture){
+        furnitureList.remove(furniture);
+    }
+
+    public int getCollectionId() {
+        return collectionId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public ArrayList<Furniture> getFurnitureList() {
+        return furnitureList;
+    }
+    
+    
+    public void getCollectionDetails(){
+        System.out.println("------------------------------");
+        System.out.println("Collection id: "+collectionId);
+        System.out.println("Name: "+name);
+        System.out.println("Description: "+description);
+        System.out.println("------------------------------");
+        
+        for(Furniture f : furnitureList){
+            System.out.println(f.getName());
+        }
+    }
+    
+}
