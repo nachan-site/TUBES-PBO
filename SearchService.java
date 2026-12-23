@@ -1,5 +1,7 @@
 package com.mycompany.tubes;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author ADVAN
@@ -17,7 +19,7 @@ public class SearchService {
     public void filterByCategory(String category) {
         ArrayList<Furniture> filtered = new ArrayList<>();
         for (Furniture item : this.sourceList) {
-            if (item.getCategory() != null && item.getCategory().name().equalsIgnoreCase(category)) {
+            if (item.getCategory() != null && item.getCategory().getCategoryName().equalsIgnoreCase(category)) {
                 filtered.add(item);
             }
         }

@@ -27,4 +27,9 @@ public class Category extends Furniture {
     public String getDescription() {
         return description;
     }
+
+    @Override
+    public String toString() {
+        return categoryName != null ? categoryName : "-";
+    }
 }    

@@ -1,7 +1,5 @@
 package com.mycompany.tubes;
 
-import java.util.Locale.Category;
-
 /**
  *
  * @author ADVAN
