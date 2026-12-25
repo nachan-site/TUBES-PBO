@@ -1,4 +1,4 @@
-package com.mycompany.tubes;
+package model;
 
 import java.util.*;
 
