@@ -1,23 +1,24 @@
-package com.mycompany.tubes;
+package model;
+
 
 /**
  *
  * @author Inayah
  */
 public class OrderDetail {
-    private String orderDetailId;
+    private int orderDetailId;
     private Furniture furniture;
     private int quantity;
     private int unitPrice;
 
-    public OrderDetail(String orderDetailId, Furniture furniture, int quantity, int unitPrice) {
+    public OrderDetail(int orderDetailId, Furniture furniture, int quantity, int unitPrice) {
         this.orderDetailId = orderDetailId;
         this.furniture = furniture;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
     }
 
-    public String getOrderDetailId() {
+    public int getOrderDetailId() {
         return orderDetailId;
     }
 
@@ -37,7 +38,7 @@ public class OrderDetail {
         return quantity*unitPrice;
     }
 
-    public void setOrderDetailId(String orderDetailId) {
+    public void setOrderDetailId(int orderDetailId) {
         this.orderDetailId = orderDetailId;
     }
 
