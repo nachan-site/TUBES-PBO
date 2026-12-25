@@ -1,4 +1,4 @@
-package com.mycompany.furnifyv1.model;
+package model;
 
 /**
  *
