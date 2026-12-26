@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-package com.mycompany.furnifyv1.controller;
+package controller;
 
-import com.mycompany.furnifyv1.config.JDBC;
-import com.mycompany.furnifyv1.model.CartItem;
-import com.mycompany.furnifyv1.model.Furniture;
+import config.JDBC;
+import model.CartItem;
+import model.Furniture;
 import java.io.IOException;
 import java.sql.ResultSet;
 import javax.servlet.ServletException;
@@ -20,7 +20,7 @@ import javax.servlet.http.HttpSession;
  *
  * @author maghfiranoura
  */
-@WebServlet(name = "CartItemServlet", urlPatterns = {"/CartItem"})
+@WebServlet(name = "CartItemServlet", urlPatterns = {"/cart-item"})
 public class CartItemServlet extends HttpServlet {
     
     @Override
@@ -28,19 +28,19 @@ public class CartItemServlet extends HttpServlet {
             throws ServletException, IOException {
 
         HttpSession sess = request.getSession();
-        String customerId = (String) sess.getAttribute("customerId");
+        Integer customerId = (Integer) sess.getAttribute("customerId");
         String action = request.getParameter("action");
         JDBC db = new JDBC();
 
         if (db.isConnected && customerId != null) {
             if ("delete".equals(action)) {
-                String furnitureId = request.getParameter("furnitureId");
-                db.runQuery("DELETE FROM cart_item WHERE customer_id = '" + customerId
-                        + "' AND furniture_id = '" + furnitureId + "'");
+                int furnitureId = Integer.parseInt (request.getParameter("furnitureId"));
+                db.runQuery("DELETE FROM cart_item WHERE customer_id = " + customerId
+                        + " AND furniture_id = " + furnitureId);
             }
             db.disconnect();
         }
-        response.sendRedirect("CartServlet");
+        response.sendRedirect(request.getContextPath + "/cart");
     }
     
     @Override
@@ -82,6 +82,6 @@ public class CartItemServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        response.sendRedirect("CartServlet");
+        response.sendRedirect(request.getContextPath + "/cart");
     }
 }
