@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-package com.mycompany.furnifyv1.controller;
+package controller;
 
-import com.mycompany.furnifyv1.config.JDBC;
-import com.mycompany.furnifyv1.model.Customer;
-import com.mycompany.furnifyv1.model.Order;
+import config.JDBC;
+import model.Customer;
+import model.Order;
 import java.io.IOException;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ import jakarta.servlet.http.HttpSession;
  * @author maghfiranoura
  */
 
-@WebServlet(name = "OrderServlet", urlPatterns = {"/OrderServlet"})
+@WebServlet(name = "OrderServlet", urlPatterns = {"/order"})
 public class OrderServlet extends HttpServlet {
 
     @Override
@@ -51,7 +51,7 @@ public class OrderServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        request.getRequestDispatcher("orders.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/orders.jsp").forward(request, response);
     }
 
     @Override
@@ -70,7 +70,6 @@ public class OrderServlet extends HttpServlet {
                     String status = request.getParameter("status");
                     db.runQuery("UPDATE orders SET status = '" + status + "' WHERE order_id = " + orderId);
                 } else {
-                    // Proses Checkout dari cart_item ke orders dan order_detail
                     int totalAmount = 0;
 
                     ResultSet rsTotal = db.getData("SELECT SUM(quantity * unit_price) AS total FROM cart_item WHERE customer_id = " + customerId);
@@ -98,7 +97,7 @@ public class OrderServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        response.sendRedirect("OrderServlet");
+        response.sendRedirect(request.getContextPath() + "/order");
     }
 }
 
