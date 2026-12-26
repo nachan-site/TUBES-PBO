@@ -4,8 +4,8 @@
  */
 package controller;
 
-import com.mycompany.furnifyv1.config.JDBC;
-import com.mycompany.furnifyv1.model.Customer;
+import JDBC;
+import model.Customer;
 import java.io.IOException;
 import java.sql.ResultSet;
 import javax.servlet.ServletException;
@@ -86,7 +86,7 @@ public class CustomerServlet extends HttpServlet {
                         response.sendRedirect(request.getContextPath() + "/customer");
                     } else {
                         db.disconnect();
-                        response.sendRedirect(request.getContextPath + "/login.jsp");
+                        response.sendRedirect(request.getContextPath() + "/login.jsp");
                     }
 
                 } else if ("update".equals(action)) {
@@ -117,7 +117,7 @@ public class CustomerServlet extends HttpServlet {
                 }
             } catch (Exception e) {
                 db.disconnect();
-                response.sendRedirect(request.getContextPath + "/login.jsp");
+                response.sendRedirect(request.getContextPath() + "/login.jsp");
             }
         }
     }
