@@ -2,12 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-package com.mycompany.furnifyv1.controller;
+package controller;
 
-import com.mycompany.furnifyv1.config.JDBC;
-import com.mycompany.furnifyv1.model.Cart;
-import com.mycompany.furnifyv1.model.CartItem;
-import com.mycompany.furnifyv1.model.Furniture;
+import config.JDBC;
+import model.Cart;
+import model.CartItem;
+import model.Furniture;
 import java.io.IOException;
 import java.sql.ResultSet;
 import javax.servlet.ServletException;
@@ -21,7 +21,7 @@ import javax.servlet.http.HttpSession;
  *
  * @author maghfiranoura
  */
-@WebServlet(name = "CartServlet", urlPatterns = {"/CartServlet"})
+@WebServlet(name = "CartServlet", urlPatterns = {"/cart"})
 public class CartServlet extends HttpServlet {
     
     @Override
@@ -29,28 +29,31 @@ public class CartServlet extends HttpServlet {
             throws ServletException, IOException {
         
         HttpSession sess = request.getSession();
-        String customerId = (String) sess.getAttribute("customerId");
+        Integer customerId = (Integer) sess.getAttribute("customerId");
         String action = request.getParameter("action");
         JDBC db = new JDBC();
         
         if(db.isConnected && customerId != null) {
             try {
                 if("clear".equals(action)) {
-                    db.runQuery("DELETE FROM cart_item WHERE customer id = '" + customerId + "'");
+                    db.runQuery("DELETE FROM cart_item WHERE customer id = " + customerId);
                     db.disconnect();
-                    response.sendRedirect("CartServlet");
+                    response.sendRedirect(request.getContextPath() + "/cart");
                     return;
                 }
                 Cart cart = new Cart();
                 int totalHarga = 0;
                 ResultSet rs = db.getData("SELECT ci.*, f.name, f.price FROM cart_item ci "
                         + "JOIN furniture f ON ci.furniture_id = f.furniture_id "
-                        + "WHERE ci.customer_id = '" + customerId + "'");
+                        + "WHERE ci.customer_id = " + customerId);
                 
                 while(rs.next()) {
                     Furniture f = new Furniture(
-                            rs.getInt("furniture_id"), rs.getString("name"), "",
-                            rs.getInt("price"), "", 0, "", "", ""
+                            rs.getInt("furniture_id"), 
+                            rs.getString("name"),
+                            null,
+                            rs.getInt("price"), 
+                            "", 0, "", "", ""
                     );
                     int qty = rs.getInt("quantity");
                     CartItem item = new CartItem(f, qty);
@@ -65,7 +68,7 @@ public class CartServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        request.getRequestDispatcher("cart.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/cart.jsp").forward(request, response);
     }
     
     @Override
