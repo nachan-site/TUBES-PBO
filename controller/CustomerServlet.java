@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-package com.mycompany.furnifyv1.controller;
+package controller;
 
 import com.mycompany.furnifyv1.config.JDBC;
 import com.mycompany.furnifyv1.model.Customer;
@@ -19,7 +19,7 @@ import javax.servlet.http.HttpSession;
  *
  * @author maghfiranoura
  */
-@WebServlet(name = "CustomerServlet", urlPatterns = {"/CustomerServlet"})
+@WebServlet(name = "CustomerServlet", urlPatterns = {"/customer"})
 public class CustomerServlet extends HttpServlet {
     
     @Override
@@ -30,11 +30,11 @@ public class CustomerServlet extends HttpServlet {
     
     if ("logout".equals(action)) {
             sess.invalidate();
-            response.sendRedirect("login.jsp");
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
 
-        String customerId = (String) sess.getAttribute("customerId");
+        Integer customerId = (Integer) sess.getAttribute("customerId");
         JDBC db = new JDBC();
         if (db.isConnected && customerId != null) {
             try {
@@ -54,7 +54,7 @@ public class CustomerServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        request.getRequestDispatcher("profile.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(request, response);
             
     }
     
@@ -83,14 +83,14 @@ public class CustomerServlet extends HttpServlet {
                         sess.setAttribute("customer", c);
                         sess.setAttribute("customerId", c.getCustomerId());
                         db.disconnect();
-                        response.sendRedirect("index.jsp");
+                        response.sendRedirect(request.getContextPath() + "/customer");
                     } else {
                         db.disconnect();
-                        response.sendRedirect("login.jsp");
+                        response.sendRedirect(request.getContextPath + "/login.jsp");
                     }
 
                 } else if ("update".equals(action)) {
-                    String id = request.getParameter("customerId");
+                    int id = Integer.parseInt(request.getParameter("customerId"));
                     String name = request.getParameter("name");
                     String email = request.getParameter("email");
                     String address = request.getParameter("address");
@@ -102,23 +102,22 @@ public class CustomerServlet extends HttpServlet {
                         c.updateProfile(name, email, address);
                     }
                     db.disconnect();
-                    response.sendRedirect("CustomerServlet");
+                    response.sendRedirect(request.getContextPath() + "/customer");
 
                 } else {
-                    String id = request.getParameter("customerId");
                     String name = request.getParameter("name");
                     String email = request.getParameter("email");
                     String password = request.getParameter("password");
                     String address = request.getParameter("address");
 
-                    db.runQuery("INSERT INTO customer (customer_id, name, email, password_hash, address) VALUES ('"
-                            + id + "', '" + name + "', '" + email + "', '" + password + "', '" + address + "')");
+                    db.runQuery("INSERT INTO customer (customer_id, name, email, password_hash, address) VALUES ('" 
+                            + name + "', '" + email + "', '" + password + "', '" + address + "')");
                     db.disconnect();
-                    response.sendRedirect("login.jsp");
+                    response.sendRedirect(request.getContextPath() + "/login.jsp");
                 }
             } catch (Exception e) {
                 db.disconnect();
-                response.sendRedirect("login.jsp");
+                response.sendRedirect(request.getContextPath + "/login.jsp");
             }
         }
     }
