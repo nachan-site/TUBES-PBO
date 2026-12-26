@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-package com.mycompany.furnifyv1.controller;
+package controller;
 
-import com.mycompany.furnifyv1.config.JDBC;
-import com.mycompany.furnifyv1.model.Furniture;
-import com.mycompany.furnifyv1.model.Wishlist;
+import config.JDBC;
+import model.Furniture;
+import model.Wishlist;
 import java.io.IOException;
 import java.sql.ResultSet;
 import javax.servlet.ServletException;
@@ -20,7 +20,7 @@ import javax.servlet.http.HttpSession;
  *
  * @author maghfiranoura
  */
-@WebServlet(name = "WishlistServlet", urlPatterns = {"/WishlistServlet"})
+@WebServlet(name = "WishlistServlet", urlPatterns = {"/wishlist"})
 public class WishlistServlet extends HttpServlet {
     
     @Override
@@ -66,7 +66,7 @@ public class WishlistServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        request.getRequestDispatcher("wishlist.jsp").forward(request, response);
+        request.getRequestDispatcher("WEB-INF/views/wishlist.jsp").forward(request, response);
     }
     
     @Override
@@ -89,7 +89,7 @@ public class WishlistServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        response.sendRedirect("WishlistServlet");
+        response.sendRedirect(request.getContextPath() + "/wishlist");
     }
   
 }
