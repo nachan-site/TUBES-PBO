@@ -40,7 +40,7 @@ public class CartItemServlet extends HttpServlet {
             }
             db.disconnect();
         }
-        response.sendRedirect(request.getContextPath + "/cart");
+        response.sendRedirect(request.getContextPath() + "/cart");
     }
     
     @Override
@@ -82,6 +82,6 @@ public class CartItemServlet extends HttpServlet {
                 db.disconnect();
             }
         }
-        response.sendRedirect(request.getContextPath + "/cart");
+        response.sendRedirect(request.getContextPath() + "/cart");
     }
 }
