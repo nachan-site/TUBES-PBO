@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.tubes;
+package model;
 
 /**
  *
  * @author maghfiranoura
  */
 public class Customer {
-    private String customerId;
+    private int customerId;
     private String name;
     private String email;
     private String passwordHash;
@@ -18,7 +18,7 @@ public class Customer {
     private Wishlist wishlist;
     private RoomCollection roomCollect;
     
-    public Customer(String customerId, String name, String email, String passwordHash, String address) {
+    public Customer(int customerId, String name, String email, String passwordHash, String address) {
         this.customerId = customerId;
         this.name = name;
         this.email = email;
@@ -26,7 +26,7 @@ public class Customer {
         this.address = address;
     }
     
-    public String getCustomerId() {
+    public int getCustomerId() {
         return customerId;
     }
     
@@ -36,6 +36,10 @@ public class Customer {
     
     public String getEmail() {
         return email;
+    }
+
+    public String getAddress() {
+        return address;
     }
     
     public void updateProfile(String name, String email, String address) {
@@ -71,7 +75,7 @@ public class Customer {
     }
     
     public void showWishlist(Wishlist wishlist) {
-        System.out.println("=== WIshlist " + name + " ===");
+        System.out.println("=== Wishlist " + name + " ===");
         if(wishlist != null && !wishlist.getFavorites().isEmpty()) {
             for(Furniture f : wishlist.getFavorites()) {
                 System.out.println("- " + f.getName() + "(Rp" + f.getPrice() + ")");
