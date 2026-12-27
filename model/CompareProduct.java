@@ -1,12 +1,10 @@
-package com.mycompany.tubes;
+package model;
 
 import java.util.ArrayList;
 
 /**
- *
- * @author ADVAN
+ * CompareProduct model for comparing selected furniture items.
  */
-
 public class CompareProduct {
     private ArrayList<Furniture> products;
 
@@ -19,11 +17,26 @@ public class CompareProduct {
     }
 
     public void addProduct(Furniture product) {
+        if (product == null) {
+            return;
+        }
+        for (Furniture item : this.products) {
+            if (item.getFurnitureId() == product.getFurnitureId()) {
+                return;
+            }
+        }
         this.products.add(product);
     }
 
     public void removeProduct(Furniture product) {
-        this.products.remove(product);
+        if (product == null) {
+            return;
+        }
+        removeProductById(product.getFurnitureId());
+    }
+
+    public void removeProductById(int furnitureId) {
+        this.products.removeIf(item -> item.getFurnitureId() == furnitureId);
     }
 
     public ArrayList<Furniture> getComparisonProduct() {

@@ -1,25 +1,24 @@
-package com.mycompany.tubes;
+package model;
 
 import java.util.ArrayList;
 
 /**
- *
- * @author ADVAN
+ * SearchService helper for filtering furniture items.
  */
-
 public class SearchService {
     private ArrayList<Furniture> furnitureList;
     private ArrayList<Furniture> sourceList;
 
     public SearchService(ArrayList<Furniture> sourceList) {
-        this.sourceList = sourceList;
-        this.furnitureList = new ArrayList<>(sourceList);
+        this.sourceList = sourceList != null ? sourceList : new ArrayList<>();
+        this.furnitureList = new ArrayList<>(this.sourceList);
     }
 
     public void filterByCategory(String category) {
         ArrayList<Furniture> filtered = new ArrayList<>();
         for (Furniture item : this.sourceList) {
-            if (item.getCategory() != null && item.getCategory().getCategoryName().equalsIgnoreCase(category)) {
+            if (item.getCategory() != null && item.getCategory().getCategoryName() != null
+                    && item.getCategory().getCategoryName().equalsIgnoreCase(category)) {
                 filtered.add(item);
             }
         }

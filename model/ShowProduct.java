@@ -1,4 +1,4 @@
-package com.mycompany.tubes;
+package model;
 
 public interface ShowProduct {
     String getProductDetails();
