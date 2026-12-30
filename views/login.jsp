@@ -9,12 +9,12 @@
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Login Page- Furnify</title>
+        <title>Login - Furnify</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@400;500;600&display=swap"
-              rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Nunito:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
         
         <link 
             href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" 
@@ -27,51 +27,63 @@
     </head>
     
     <body>
-        <div class="login-container">
+        <main class="auth-page">
+            <div class="auth-shell">
+                <section class="auth-left">
+                    <h1 class="auth-brand">Furnify</h1>
 
-            <div class="login-card">
+                    <div class="auth-card login-card">
+                        <h2>Log In</h2>
 
-                <h2>Login</h2>
+                        <form action="${pageContext.request.contextPath}/login" method="POST">
+                            <label for="email">Email</label>
+                            <input type="text"
+                                   id="email"
+                                   name="email"
+                                   class="form-control"
+                                   required>
 
-                <form action="LoginServlet" method="POST">
+                            <label for="password">Password</label>
+                            <div class="password-container">
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       class="form-control"
+                                       required>
 
-                    <label for="email">Username or Email</label>
-                    <input type="text"
-                           id="email"
-                           name="email"
-                           class="form-control"
-                           required>
+                                <button type="button"
+                                        class="toggle-password"
+                                        onclick="togglePassword()">
+                                    <span id="eyeIcon">Show</span>
+                                </button>
+                            </div>
+                            
+                            <% if (request.getAttribute("error") != null) { %>
+                                <div id="loginError" class="login-error">
+                                    <%= request.getAttribute("error") %>
+                                </div>
+                            <% } %>
 
-                    <label for="password">Password</label>
-                    <div class="password-container">
-                        <input type="password"
-                               id="password"
-                               name="password"
-                               class="form-control"
-                               required>
-
-                        <button type="button"
-                                class="toggle-password"
-                                onclick="togglePassword()">
-                            <span id="eyeIcon">Show</span>
-                        </button>
+                            <button type="submit" class="btn-auth">
+                                Log In
+                            </button>
+                        </form>
                     </div>
-                    
-                    <% if (request.getAttribute("error") != null) { %>
-                        <div id="loginError" class="login-error">
-                            <%= request.getAttribute("error") %>
-                        </div>
-                    <% } %>
 
-                    <button type="submit" class="btn-login">
-                        Log In
-                    </button>
+                    <p class="auth-switch">
+                        Still don’t have account?
+                        <a href="${pageContext.request.contextPath}/register">click here</a>
+                        to Sign Up
+                    </p>
+                </section>
 
-                </form>
-
+                <section class="auth-right">
+                    <div class="auth-preview-card">
+                        <%-- Opsional: isi gambar preview kalau mau --%>
+                    </div>
+                </section>
             </div>
-
-        </div>
+        </main>
 
                     
         <script>
@@ -96,8 +108,7 @@
                     errorMessage.style.display = "none";
                 }
             });
-        </script>
-        <script>
+        
             function togglePassword() {
                 const passwordInput = document.getElementById("password");
                 const eyeIcon = document.getElementById("eyeIcon");
