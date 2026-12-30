@@ -4,6 +4,9 @@
     Author     : Inayah
 --%>
 
+<%
+    String activePage = request.getParameter("activePage");
+%>
 
 <!-- Sidebar -->
 <aside class="sidebar" id="sidebar">
@@ -21,19 +24,25 @@
     <div class="sidebar-content">
         <p class="sidebar-label">MENU</p>
 
-        <a href="${pageContext.request.contextPath}/HomeServlet"
+        <a href="${pageContext.request.contextPath}/home"
            class="sidebar-link">
             <i class="bi bi-house"></i>
             Home
         </a>
 
-        <a href="${pageContext.request.contextPath}/CategoryServlet"
+        <a href="${pageContext.request.contextPath}/furniture"
            class="sidebar-link">
             <i class="bi bi-grid"></i>
-            Category
+            Edit Furniture
         </a>
            
-        <a href="${pageContext.request.contextPath}/LogoutServlet"
+        <a href="${pageContext.request.contextPath}/category?action=add"
+           class="sidebar-link <%= "category".equals(activePage) || "add-category".equals(activePage) ? "active" : "" %>">
+            <i class="bi bi-tags"></i>
+            Edit Category
+        </a>
+           
+        <a href="${pageContext.request.contextPath}/logout"
            class="sidebar-link">
             <i class="bi bi-power"></i>
             Logout
