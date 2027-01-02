@@ -1,5 +1,3 @@
-# TUBES-PBO
-Final Project of Object Orientedd Programming
 # FURNIFY: Furniture Discovery & Shopping Platform
 
 Aplikasi web untuk mencari, membandingkan, dan membeli furnitur (pembayaran berupa simulasi). Proyek Tugas Besar 2 mata kuliah Pemrograman Berorientasi Objek, S1 Sains Data, Universitas Telkom, 2026/2027.
