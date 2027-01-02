@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/DAO/CustomerDAO.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/controller/CustomerServlet.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/DAO/OrderDAO.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/controller/OrderServlet.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/orders.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/controller/PaymentServlet.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/DAO/PaymentDAO.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/payment.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/DAO/OrderDetailDAO.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/controller/OrderDetailServlet.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/add-category.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/category.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/css/home.css</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/css/furniture.css</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/compare.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/collection.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/show-product.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/util/HashUtil.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/config/JDBC.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/controller/CompareProductServlet.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/home.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/index.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/css/style.css</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/register.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/model/Recommendation.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/src/java/model/OrderDetail.java</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/order-detail.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/profile.jsp</file>
+            <file>file:/C:/Users/Inayah/Documents/NURUL%20INAYAH/Semester%205/PBO/TUBES/WEB_APP/FurnifyV1/web/WEB-INF/views/inventory.jsp</file>
+        </group>
+    </open-files>
+</project-private>

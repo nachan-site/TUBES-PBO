@@ -1,0 +1,230 @@
+:root {
+    --order-bg-cream: #f7f1e5;
+    --order-card-cream: #fcf9f2;
+    --order-accent-red: #cf4636;
+    --order-accent-red-dark: #b3382a;
+    --order-thumb-pink: #f8b4c6;
+    --order-thumb-cream: #f5efe2;
+    --order-thumb-yellow: #ffd87a;
+    --order-thumb-blue: #a9c7d8;
+}
+
+.order-detail-body {
+    background-color: var(--order-bg-cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--order-accent-red);
+}
+
+.order-detail-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+}
+
+.order-detail-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.order-detail-title {
+    font-family: 'Averia Sans Libre', cursive;
+    font-style: italic;
+    font-size: 2.6rem;
+    color: var(--order-accent-red);
+    margin: 0;
+}
+
+.back-order-link {
+    color: var(--order-accent-red);
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-order-link:hover {
+    text-decoration: underline;
+    color: var(--order-accent-red-dark);
+}
+
+.order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.table-head-bar {
+    background-color: var(--order-card-cream);
+    border-radius: 18px;
+    padding: 14px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) 110px 130px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.order-items-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-item-card {
+    background-color: var(--order-card-cream);
+    border-radius: 20px;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) 110px 130px;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-product {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.item-thumb {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.item-thumb img {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+}
+
+.thumb-0 {
+    background-color: var(--order-thumb-pink);
+}
+
+.thumb-1 {
+    background-color: var(--order-thumb-cream);
+}
+
+.thumb-2 {
+    background-color: var(--order-thumb-yellow);
+}
+
+.thumb-3 {
+    background-color: var(--order-thumb-blue);
+}
+
+.item-name {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0 0 2px;
+    color: var(--order-accent-red);
+}
+
+.item-meta {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    opacity: 0.88;
+}
+
+.item-qty {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.item-total {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.summary-card {
+    background-color: var(--order-card-cream);
+    border-radius: 24px;
+    padding: 26px 24px;
+}
+
+.summary-title {
+    font-family: 'Averia Sans Libre', cursive;
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0 0 22px;
+    color: var(--order-accent-red);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.summary-divider {
+    border: 0;
+    border-top: 1px solid rgba(207, 70, 54, 0.28);
+    margin: 16px 0;
+}
+
+.summary-total {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.guarantee-note {
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    margin-bottom: 20px;
+}
+
+.btn-order-action {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--order-accent-red);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 12px 18px;
+    text-decoration: none;
+}
+
+.btn-order-action:hover {
+    background-color: var(--order-accent-red-dark);
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .order-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .table-head-bar {
+        display: none;
+    }
+
+    .order-item-card {
+        grid-template-columns: 1fr auto;
+    }
+
+    .item-qty {
+        text-align: left;
+    }
+}

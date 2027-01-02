@@ -1,0 +1,223 @@
+:root {
+    --orders-bg-cream: #f7f1e5;
+    --orders-card-cream: #fcf9f2;
+    --orders-accent-red: #cf4636;
+    --orders-accent-red-dark: #b3382a;
+    --orders-soft-pink: #f8b4c6;
+    --orders-soft-yellow: #ffd87a;
+    --orders-soft-mint: #d8ead8;
+}
+
+.orders-body {
+    background-color: var(--orders-bg-cream);
+    font-family: 'Nunito', sans-serif;
+    color: var(--orders-accent-red);
+}
+
+.orders-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+}
+
+.orders-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.orders-title {
+    font-family: 'Averia Sans Libre', cursive;
+    font-style: italic;
+    font-size: 2.5rem;
+    color: var(--orders-accent-red);
+    margin: 0;
+}
+
+.checkout-banner {
+    background-color: var(--orders-card-cream);
+    border-radius: 22px;
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.checkout-banner h2 {
+    font-family: 'Averia Sans Libre', cursive;
+    font-size: 1.35rem;
+    margin: 0 0 4px;
+    color: var(--orders-accent-red);
+}
+
+.checkout-banner p {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.9;
+}
+
+.btn-furnify-primary {
+    background-color: var(--orders-accent-red);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.btn-furnify-primary:hover {
+    background-color: var(--orders-accent-red-dark);
+    color: #fff;
+}
+
+.orders-section-title {
+    font-family: 'Averia Sans Libre', cursive;
+    font-size: 1.5rem;
+    margin: 0 0 14px;
+    color: var(--orders-accent-red);
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-card {
+    background-color: var(--orders-card-cream);
+    border-radius: 20px;
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) 150px auto;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.15s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+}
+
+.order-id-link {
+    text-decoration: none;
+    color: var(--orders-accent-red);
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-id-link:hover {
+    color: var(--orders-accent-red-dark);
+    text-decoration: underline;
+}
+
+.order-date {
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: 0.88;
+}
+
+.order-amount {
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.status-paid {
+    background-color: var(--orders-soft-mint);
+    color: #255c38;
+}
+
+.status-pending {
+    background-color: var(--orders-soft-yellow);
+    color: #7c4d00;
+}
+
+.status-other {
+    background-color: var(--orders-soft-pink);
+    color: #8f2438;
+}
+
+.btn-detail-outline {
+    border: 1.5px solid var(--orders-accent-red);
+    color: var(--orders-accent-red);
+    background: transparent;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-detail-outline:hover {
+    background-color: var(--orders-accent-red);
+    color: #fff;
+}
+
+.btn-pay-sm {
+    background-color: var(--orders-accent-red);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-pay-sm:hover {
+    background-color: var(--orders-accent-red-dark);
+}
+
+.orders-empty {
+    background-color: var(--orders-card-cream);
+    border-radius: 22px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .order-card {
+        grid-template-columns: 1fr auto;
+    }
+
+    .order-amount {
+        text-align: left;
+    }
+
+    .order-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
