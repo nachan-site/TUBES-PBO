@@ -53,7 +53,7 @@ Furnify/
 
 1. Clone repository ini.
    ```bash
-   git clone https://github.com/[username]/[nama-repo].git
+   git clone https://github.com/nachan-site/TUBES-PBO.git
    ```
 2. Jalankan MySQL melalui XAMPP Control Panel. Apache diperlukan jika ingin membuka phpMyAdmin.
 3. Impor `database/furnify.sql` melalui phpMyAdmin.
@@ -66,7 +66,7 @@ Furnify/
 
 | Konsep | Penerapan |
 | --- | --- |
-| Abstraksi | `Payment` (abstract), `Displayable`, `Stockable` |
+| Abstraksi | `Payment` (abstract), `ShowProduct` (interface) |
 | Pewarisan | `VirtualAccount` dan `EWallet` mewarisi `Payment` |
 | Enkapsulasi | Atribut private dengan getter dan setter |
 | Polimorfisme | Override `getPaymentReceipt()` dan method interface |
